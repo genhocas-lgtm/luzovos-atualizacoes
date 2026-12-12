@@ -1,0 +1,34 @@
+Luz Ovos (Android) - como gerar o APK
+1. Instala o Android Studio (gratuito) e abre esta pasta (File > Open).
+2. Espera pela sincronização do Gradle (descarrega tudo sozinho, precisa de internet).
+3. Menu Build > Build App Bundle(s) / APK(s) > Build APK(s).
+4. Clica em "locate" e copia app-debug.apk para o telemóvel. Abre-o e permite instalar de fontes desconhecidas.
+Alternativa: liga o telemóvel por USB com depuração ativa e carrega no botão Run.
+
+SINCRONIZAR VÁRIOS TELEMÓVEIS (Firebase, plano gratuito Spark)
+1. Em console.firebase.google.com cria um projeto (podes desativar o Analytics).
+2. Build > Authentication > Começar > ativar "E-mail/palavra-passe".
+3. Build > Firestore Database > Criar base de dados (modo produção, região europe-west).
+4. Separador Regras do Firestore: cola isto e publica:
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /galinheiros/{uid}/{document=**} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+5. Definições do projeto > As tuas apps > Web (</>) > registar app. Copia apiKey, projectId e appId.
+6. Na app: Mais > Configurar Firebase. Preenche os 3 valores, o teu email e uma palavra-passe.
+   No primeiro telemóvel escolhe "Criar a conta agora: Sim". Nos outros, "Não" e o mesmo email e palavra-passe.
+
+GERAR O APK SEM ANDROID STUDIO (GitHub, gratuito)
+1. Cria conta em github.com e um repositório novo (privado serve).
+2. Descompacta este zip e carrega o CONTEÚDO da pasta (app, gradle, build.gradle.kts, etc.) para o repositório.
+3. Se a pasta .github não subir, em "Add file > Create new file" escreve o nome .github/workflows/build.yml e cola o conteúdo de build.yml.
+4. Separador Actions > "Build APK" > Run workflow. Demora uns 5 minutos.
+5. Abre a execução concluída e descarrega "galinheiro-apk" (Artifacts). Descompacta e instala o app-debug.apk no telemóvel.
+
+ICONE DA APLICACAO
+O icone usa o logotipo (sem os numeros de telefone): fundo preto e desenho branco.
+Na pasta "icones" estao as alternativas (fundo branco, sem fundo). Para trocar, diz qual preferes.
